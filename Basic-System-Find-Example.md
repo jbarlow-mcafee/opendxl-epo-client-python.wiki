@@ -6,7 +6,7 @@ The majority of the sample code is shown below:
 
 ```python
 # The ePO unique identifier
-EPO_UNIQUE_ID = "epo1"
+EPO_UNIQUE_ID = None
 
 # The search text
 SEARCH_TEXT = "broker"
@@ -17,29 +17,26 @@ with DxlClient(config) as client:
     # Connect to the fabric
     client.connect()
 
-    req = Request("/mcafee/service/epo/remote/{0}".format(EPO_UNIQUE_ID))
+    # Create the ePO client
+    epo_client = EpoClient(client, EPO_UNIQUE_ID)
 
-    req.payload = \
-        json.dumps({
-            "command": "system.find",
-            "output": "json",
-            "params": {"searchText": SEARCH_TEXT}
-        }).encode(encoding="utf-8")
+    # Run the system find command
+    res = epo_client.run_command("system.find",
+                                 {"searchText": SEARCH_TEXT},
+                                 output_format=OutputFormat.JSON)
 
-    # Send the request
-    res = client.sync_request(req, timeout=30)
-    if res.message_type != Message.MESSAGE_TYPE_ERROR:
-        response_dict = json.loads(res.payload, encoding='utf-8')
-        print json.dumps(response_dict, sort_keys=True, indent=4, separators=(',', ': '))
-    else:
-        print "Error: {0} ({1}) ".format(res.error_message, str(res.error_code))
+    # Load find result into dictionary
+    res_dict = json.loads(res, encoding='utf-8')
+
+    # Display the results
+    print json.dumps(res_dict, sort_keys=True, indent=4, separators=(',', ': '))
 ```
 
-After connecting to the DXL fabric, a _request message_ is created with a topic that targets the ePO DXL service including a unique identifier that is associated with the ePO server to invoke the remote command on.
+Next, the :func:`dxlepoclient.client.EpoClient.run_command` method is invoked with an output
+format of ``json`` and a ``searchText`` parameter that is specified with the value of ``broker``.
 
-The next step is to set the _payload_ of the request message. The contents of the payload include the remote command to invoke, the output style for the ePO server response (json, xml, verbose, or terse), and any parameters for the command. In this particular case the ``system.find`` command is being invoked with an output style of ``json``. A ``searchText`` parameter is specified with the value of ``broker``.
-
-The final step is to perform a _synchronous request_ via the DXL fabric. If the response message is not an error, the resulting JSON is loaded into a Python dictionary (``dict``) and ultimately displayed to the screen.
+Finally, the JSON response text is loaded into a Python dictionary (``dict``), formatted,
+and displayed to the screen.
 
 ### Output
 
