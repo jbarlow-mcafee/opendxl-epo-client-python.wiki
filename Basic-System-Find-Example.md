@@ -38,7 +38,7 @@ to invoke remote commands on is specified as an argument to the client construct
 value of ``None`` is specified which triggers the client to automatically determine the ePO server's unique identifier.
 This will not work if multiple ePO servers are connected to the fabric (an exception will be raised).
 
-Next, the ``EpoClient.run_command()1` method is invoked with an output
+Next, the ``EpoClient.run_command()` method is invoked with an output
 format of ``json`` and a ``searchText`` parameter that is specified with the value of ``broker``.
 
 Finally, the JSON response text is loaded into a Python dictionary (``dict``), formatted,
