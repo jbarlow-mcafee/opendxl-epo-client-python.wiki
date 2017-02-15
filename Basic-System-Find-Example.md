@@ -32,7 +32,13 @@ with DxlClient(config) as client:
     print json.dumps(res_dict, sort_keys=True, indent=4, separators=(',', ': '))
 ```
 
-Next, the :func:`dxlepoclient.client.EpoClient.run_command` method is invoked with an output
+Once a connection is established to the DXL fabric, a ``EpoClient`` instance is created
+which will be used to invoke remote commands on the ePO server. The _unique identifier_ of the ePO server
+to invoke remote commands on is specified as an argument to the client constructor. In this particular case, a
+value of ``None`` is specified which triggers the client to automatically determine the ePO server's unique identifier.
+This will not work if multiple ePO servers are connected to the fabric (an exception will be raised).
+
+Next, the ``EpoClient.run_command()1` method is invoked with an output
 format of ``json`` and a ``searchText`` parameter that is specified with the value of ``broker``.
 
 Finally, the JSON response text is loaded into a Python dictionary (``dict``), formatted,
