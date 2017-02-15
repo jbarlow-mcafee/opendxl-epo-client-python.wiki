@@ -6,7 +6,7 @@ The majority of the sample code is shown below:
 
 ```python
 # The ePO unique identifier
-EPO_UNIQUE_ID = "epo1"
+EPO_UNIQUE_ID = None
 
 # Create the client
 with DxlClient(config) as client:
@@ -14,24 +14,11 @@ with DxlClient(config) as client:
     # Connect to the fabric
     client.connect()
 
-    # Create the request
-    req = Request("/mcafee/service/epo/remote/{0}".format(EPO_UNIQUE_ID))
+    # Create the ePO client
+    epo_client = EpoClient(client, EPO_UNIQUE_ID)
 
-    # Set the payload for the request (core.help remote command)
-    req.payload = \
-        json.dumps({
-            "command": "core.help",
-            "output": "verbose",
-            "params": {}
-        }).encode(encoding="utf-8")
-
-    # Send the request
-    res = client.sync_request(req)
-    if res.message_type != Message.MESSAGE_TYPE_ERROR:
-        # Display resulting payload
-        print res.payload.decode(encoding='utf-8')
-    else:
-        print "Error: {0} ({1}) ".format(res.error_message, str(res.error_code))
+    # Display the help
+    print epo_client.help()
 ```
 
 After connecting to the DXL fabric, a _request message_ is created with a topic that targets the ePO DXL service including a unique identifier that is associated with the ePO server to invoke the remote command on.
