@@ -1,3 +1,5 @@
+## Overview
+
 The [McAfee ePolicy Orchestrator](https://www.mcafee.com/us/products/epolicy-orchestrator.aspx) (ePO) DXL Python
 client library provides a high level wrapper for invoking ePO remote commands via the
 [Data Exchange Layer](http://www.mcafee.com/us/solutions/data-exchange-layer.aspx) (DXL) fabric.
@@ -9,3 +11,13 @@ This client requires an ePO DXL service to be running and available on the DXL f
 
 A Python-based implementation of an ePO DXL service is available here:
 * [McAfee ePolicy Orchestrator (ePO) DXL Python Service](https://github.com/opendxl/opendxl-epo-service-python)
+
+## Installation
+
+To start using the McAfee ePolicy Orchestrator (ePO) DXL Python Client Library:
+
+* Download the [Latest Release](https://github.com/opendxl/opendxl-epo-client-python/releases/latest)
+* Extract the release .zip file
+* View the `README.html` file located at the root of the extracted files.
+  * The `README` links to the documentation which includes installation instructions, API details, and samples.
+  * The SDK documentation is also available on-line [here](https://opendxl.github.io/opendxl-epo-client-python/pydoc).
