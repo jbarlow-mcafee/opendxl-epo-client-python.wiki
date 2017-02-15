@@ -14,7 +14,6 @@
 
 **Examples**
 
-* Basic
-  * [[Basic Search Example]]
-  * [[Basic Paging Example]]
+  * [[Basic Core Help Example]]
+  * [[Basic System Find Example]]
  
