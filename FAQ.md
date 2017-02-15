@@ -37,5 +37,5 @@
 >**A:** There are a couple common reasons why this error occurs:
 >
 > * The ePO DXL service is not running.
-> * The ``uniqueId`` specified in the request (last portion of the request topic) does not match an ePO currently exposed
->   to the DXL fabric.
+> * The ``uniqueId`` specified in the request (last portion of the request topic) does not match an ePO server currently
+>   exposed to the DXL fabric.
