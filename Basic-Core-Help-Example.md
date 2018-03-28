@@ -18,7 +18,7 @@ with DxlClient(config) as client:
     epo_client = EpoClient(client, EPO_UNIQUE_ID)
 
     # Display the help
-    print epo_client.help()
+    print(epo_client.help())
 ```
 
 Once a connection is established to the DXL fabric, a ``EpoClient`` instance is created

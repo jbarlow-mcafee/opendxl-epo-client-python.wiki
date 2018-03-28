@@ -26,10 +26,10 @@ with DxlClient(config) as client:
                                  output_format=OutputFormat.JSON)
 
     # Load find result into dictionary
-    res_dict = json.loads(res, encoding='utf-8')
+    res_dict = MessageUtils.json_to_dict(res)
 
     # Display the results
-    print json.dumps(res_dict, sort_keys=True, indent=4, separators=(',', ': '))
+    print(MessageUtils.dict_to_json(res_dict, pretty_print=True))
 ```
 
 Once a connection is established to the DXL fabric, a ``EpoClient`` instance is created
