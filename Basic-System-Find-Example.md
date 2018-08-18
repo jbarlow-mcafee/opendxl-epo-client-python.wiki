@@ -21,27 +21,25 @@ with DxlClient(config) as client:
     epo_client = EpoClient(client, EPO_UNIQUE_ID)
 
     # Run the system find command
-    res = epo_client.run_command("system.find",
-                                 {"searchText": SEARCH_TEXT},
-                                 output_format=OutputFormat.JSON)
+    res = epo_client.run_command("system.find", {"searchText": SEARCH_TEXT})
 
-    # Load find result into dictionary
-    res_dict = MessageUtils.json_to_dict(res)
+    # Load find result into list
+    res_list = MessageUtils.json_to_dict(res)
 
     # Display the results
-    print(MessageUtils.dict_to_json(res_dict, pretty_print=True))
+    print(MessageUtils.dict_to_json(res_list, pretty_print=True))
 ```
 
-Once a connection is established to the DXL fabric, a ``EpoClient`` instance is created
+Once a connection is established to the DXL fabric, a `EpoClient` instance is created
 which will be used to invoke remote commands on the ePO server. The _unique identifier_ of the ePO server
 to invoke remote commands on is specified as an argument to the client constructor. In this particular case, a
-value of ``None`` is specified which triggers the client to automatically determine the ePO server's unique identifier.
+value of `None` is specified which triggers the client to automatically determine the ePO server's unique identifier.
 This will not work if multiple ePO servers are connected to the fabric (an exception will be raised).
 
-Next, the ``EpoClient.run_command()`` method is invoked with an output
-format of ``json`` and a ``searchText`` parameter that is specified with the value of ``broker``.
+Next, the `EpoClient.run_command()` method is invoked with an output
+with a `searchText` parameter that is specified with the value of `broker`.
 
-Finally, the JSON response text is loaded into a Python dictionary (``dict``), formatted,
+Finally, the JSON response text is loaded into a Python `list`, formatted,
 and displayed to the screen.
 
 ### Output

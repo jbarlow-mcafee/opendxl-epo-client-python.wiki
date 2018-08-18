@@ -21,10 +21,10 @@ with DxlClient(config) as client:
     print(epo_client.help())
 ```
 
-Once a connection is established to the DXL fabric, a ``EpoClient`` instance is created
+Once a connection is established to the DXL fabric, a `EpoClient` instance is created
 which will be used to invoke remote commands on the ePO server. The _unique identifier_ of the ePO server
 to invoke remote commands on is specified as an argument to the client constructor. In this particular case, a
-value of ``None`` is specified which triggers the client to automatically determine the ePO server's unique identifier.
+value of `None` is specified which triggers the client to automatically determine the ePO server's unique identifier.
 This will not work if multiple ePO servers are connected to the fabric (an exception will be raised).
 
 Next, the results of invoking the ``EpoClient.help()`` method are displayed to the screen.
@@ -33,9 +33,9 @@ Next, the results of invoking the ``EpoClient.help()`` method are displayed to t
 
 The output should appear similar to the following:
 
-```python
-ComputerMgmt.createAgentDeploymentUrlCmd deployPath groupId [edit] [ahId]
-[fallBackAhId] [urlName] [agentVersionNumber] [agentHotFix] - Create Agent
+```
+ComputerMgmt.createAgentDeploymentUrlCmd deployPath groupId urlName
+agentVersionNumber agentHotFix [edit] [ahId] [fallBackAhId] - Create Agent
 Deployment URL Command
 ComputerMgmt.createCustomInstallPackageCmd deployPath [ahId] [fallBackAhId] -
 Create Custom Install Package Command
@@ -44,15 +44,8 @@ Non-Editable Agent Deployment URL Command
 ComputerMgmt.createTagGroup parentTagGroupId newTagGroupName - Create a new
 subgroup under an existing tag group.
 ComputerMgmt.deleteTag tagIds [forceDelete] - Delete one or more tags.
-ComputerMgmt.deleteTagGroup tagGroupIds [deleteTags] - Delete one or more Tag
-Groups.
-ComputerMgmt.listAllTagGroups - List All Tag Groups in Tag Group Tree
-ComputerMgmt.moveTagsToTagGroup tagIds tagGroupId - Move tags to an existing tag
-group.
 
 ...
 ```
 
 Each remote command exposed by the particular ePO server is listed along with its associated parameters.
-
-
